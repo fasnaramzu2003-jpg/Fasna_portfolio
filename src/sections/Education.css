@@ -1,0 +1,25 @@
+.edu { padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid rgba(20, 22, 28, 0.15); }
+.edu__inner { display: grid; gap: 64px; }
+.edu__title { margin: 16px 0 32px; }
+
+.edu__card { border-left: 3px solid var(--accent); padding-left: 24px; display: grid; gap: 8px; }
+.edu__card h3 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+.edu__card p { margin: 0; }
+.edu__uni { color: var(--muted); }
+.edu__details { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0 0; }
+
+.certs { list-style: none; margin: 0; padding: 0; counter-reset: cert; }
+.certs__item {
+  counter-increment: cert; position: relative;
+  padding: 20px 0 20px 48px; border-top: 1px solid rgba(20, 22, 28, 0.25);
+}
+.certs__item::before {
+  content: counter(cert, decimal-leading-zero);
+  position: absolute; left: 0; top: 22px; font: 0.8rem var(--mono); color: var(--muted);
+}
+.certs__item h3 { font-size: 1.35rem; line-height: 1.2; margin: 6px 0; }
+.certs__item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+@media (min-width: 960px) {
+  .edu__inner { grid-template-columns: 1fr 1fr; gap: 80px; }
+}
