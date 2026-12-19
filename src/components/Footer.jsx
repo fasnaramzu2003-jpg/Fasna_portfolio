@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { profile, navLinks } from "../data/profile";
 import "./Footer.css";
 
@@ -11,13 +12,15 @@ export default function Footer() {
 
         <nav className="footer__nav" aria-label="Footer">
           {navLinks.map((l) => (
-            <a key={l.id} href={`#${l.id}`}>{l.label}</a>
+            <Link key={l.id} to={`#${l.id}`}>{l.label}</Link>
           ))}
         </nav>
 
         <div className="footer__social">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <Link to="/certifications">Certifications</Link>
+          <Link to="/resume">Resume page</Link>
         </div>
 
         <button

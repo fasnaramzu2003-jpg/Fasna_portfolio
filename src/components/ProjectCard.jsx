@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRef } from "react";
 
 export default function ProjectCard({ p, index }) {
@@ -20,7 +21,6 @@ export default function ProjectCard({ p, index }) {
   };
 
   const onLeave = () => ref.current.classList.remove("is-tilting");
-
   return (
     <article
       ref={ref}
@@ -50,12 +50,17 @@ export default function ProjectCard({ p, index }) {
         {p.tech.map((t) => <li key={t} className="tag">{t}</li>)}
       </ul>
 
-      {(p.live || p.github) && (
+      {(p.live || p.github || p.caseStudy) && (
         <div className="project__links">
           {p.live && (
             <a className="project__link" href={p.live} target="_blank" rel="noopener noreferrer">
               Live demo <span aria-hidden="true">↗</span>
             </a>
+          )}
+          {p.caseStudy && (
+            <Link className="project__link project__link--primary" to={`/projects/${p.id}`}>
+              View case study <span aria-hidden="true">→</span>
+            </Link>
           )}
           {p.github && (
             <a className="project__link" href={p.github} target="_blank" rel="noopener noreferrer">

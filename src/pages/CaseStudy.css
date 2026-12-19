@@ -1,0 +1,79 @@
+.cs__hero {
+  display: grid; gap: 40px; padding-block: clamp(40px, 7vw, 80px);
+}
+.cs__intro { display: flex; flex-direction: column; gap: 20px; }
+.cs__title { font-size: clamp(3rem, 11vw, 8rem); line-height: 0.95; }
+.cs__summary { margin: 0; max-width: 34em; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.4rem); }
+.cs__links { display: flex; flex-direction: column; gap: 12px; }
+
+.cs__facts { margin: 0; border-top: 2px solid var(--ink); align-self: end; }
+.cs__facts > div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid rgba(20, 22, 28, 0.25);
+}
+.cs__facts dd { margin: 0; text-align: right; }
+
+.cs__clipwrap { padding-bottom: clamp(32px, 5vw, 64px); }
+.cs__clip { width: 100%; border-radius: 4px; background: var(--ink); display: block; }
+
+.cs__band { background: var(--ink); color: var(--paper); padding-block: clamp(40px, 6vw, 72px); }
+.cs__band .label { color: rgba(243, 239, 232, 0.7); }
+.pipe { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 24px; }
+.pipe__step {
+  position: relative; border: 1px solid rgba(243, 239, 232, 0.35);
+  border-radius: 4px; padding: 18px; background: rgba(243, 239, 232, 0.05);
+}
+.pipe__step .label { color: var(--accent); }
+.pipe__step h3 { font-size: 1.9rem; margin: 8px 0 4px; }
+.pipe__step p { margin: 0; font-size: 0.95rem; color: rgba(243, 239, 232, 0.8); }
+
+
+.cs__body { display: grid; gap: 40px; padding-block: clamp(40px, 6vw, 72px); border-bottom: 1px solid rgba(20, 22, 28, 0.2); }
+.cs__col { display: grid; gap: 32px; align-content: start; }
+.cs__col p { margin: 8px 0 0; font-size: 1.1rem; }
+.cs__col .label { margin: 0; }
+.cs__features { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 1.1rem; }
+.cs__note { font: 0.85rem var(--mono); color: var(--muted); }
+.cs__tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+.cs .tag { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 600; font-size: 0.85rem; padding: 6px 12px; }
+
+.cs__next {
+  display: flex; flex-direction: column; gap: 20px; align-items: flex-start;
+  padding-block: clamp(32px, 5vw, 56px);
+}
+.cs__next > a:first-child { display: grid; gap: 6px; color: var(--ink); text-decoration: none; }
+.cs__nextname { font: clamp(2rem, 6vw, 3.5rem) var(--serif); }
+.cs__next > a:first-child:hover .cs__nextname { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+
+@media (min-width: 600px) { .cs__links { flex-direction: row; flex-wrap: wrap; } }
+@media (min-width: 900px) {
+  .cs__hero { grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .pipe { grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .cs__body { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .cs__next { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+.pipe__link {
+  position: absolute; background: rgba(243, 239, 232, 0.25);
+  left: 28px; top: 100%; width: 2px; height: 24px;
+}
+.pipe__fill { position: absolute; inset: 0; background: var(--accent); }
+
+@media (min-width: 900px) {
+  .pipe__link { left: 100%; top: 50%; width: 28px; height: 2px; }
+}
+.cs__results, .cs__demo { padding-block: clamp(32px, 5vw, 56px); display: grid; gap: 20px; border-top: 1px solid rgba(20, 22, 28, 0.2); }
+.cs__stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+.cs__stats li { display: grid; gap: 4px; border-top: 2px solid var(--ink); padding-top: 10px; }
+.cs__statval { font: clamp(2rem, 6vw, 3.25rem) / 1 var(--serif); }
+
+.cs__fig { margin: 0; display: grid; gap: 8px; }
+.cs__fig img { width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; display: block; }
+.cs__fig figcaption { font: 0.8rem var(--mono); color: var(--muted); }
+.cs__demogrid { display: grid; gap: 20px; }
+
+@media (min-width: 700px) {
+  .cs__stats { grid-template-columns: repeat(5, 1fr); }
+  .cs__demogrid { grid-template-columns: 1fr 1fr; }
+}
+.cs__title--long { font-size: clamp(2.25rem, 5.5vw, 4.75rem); line-height: 1; }
+.cs__facts { align-self: start; }

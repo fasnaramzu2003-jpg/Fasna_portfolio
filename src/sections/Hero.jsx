@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Hero3D from "../components/Hero3D";
 import { profile } from "../data/profile";
 import "./Hero.css";
@@ -24,12 +25,13 @@ export default function Hero() {
           <a className="hero__resume" href={profile.resume} download>
             Download resume (PDF)
           </a>
+          <Link className="hero__resume" to="/resume">View resume page</Link>
         </div>
 
         <div className="hero__visual">
           <Hero3D />
           <span className="hero__caption">
-            FIG. 01 · DOCUMENTS → VECTORS → ANSWERS
+            FIG. 01 · DOCUMENTS → VECTORS → ANSWERS · CLICK TO EXPAND
           </span>
         </div>
       </div>

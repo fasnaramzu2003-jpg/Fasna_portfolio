@@ -28,7 +28,7 @@ function replay(trigger, targets, from, to, start = "top 88%") {
   });
 }
 
-export default function useScrollReveal() {
+export default function useScrollReveal(key) {
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
 
@@ -73,7 +73,14 @@ export default function useScrollReveal() {
         replay(el, el, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: "power3.out" }, "top 92%");
       });
     });
-
-    return () => mm.revert();
-  }, []);
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    const t = setTimeout(refresh, 800);
+    return () => {
+      window.removeEventListener("load", refresh);
+      clearTimeout(t);
+      mm.revert();
+    };
+    
+  }, [key]);
 }

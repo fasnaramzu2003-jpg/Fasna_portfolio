@@ -46,3 +46,16 @@
   .project--edumanage     { grid-column: span 5; }
   .project--federated     { grid-column: span 7; }
 }
+.project__link--primary {
+  background: var(--ink); color: var(--paper); border: 2px solid #fff;
+}
+.project--accent .project__link--primary {
+  background: var(--accent); color: var(--ink); border: 2px solid #fff;
+}
+.project__link--primary:hover,
+.project--accent .project__link--primary:hover {
+  background: var(--accent); color: var(--ink); border: 2px solid #fff;
+}
+.project--accent .project__link--primary:hover {border-color: #fff;}
+.project__link { white-space: nowrap; }
+.project__links { flex-wrap: wrap; }

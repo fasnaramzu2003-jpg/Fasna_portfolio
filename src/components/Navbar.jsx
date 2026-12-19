@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { profile, navLinks } from "../data/profile";
 import useActiveSection from "../hooks/useActiveSection";
-import "./Navbar.css";
 import ScrollProgress from "./ScrollProgress";
+import "./Navbar.css";
+
 const ids = ["home", ...navLinks.map((l) => l.id)];
 
 export default function Navbar() {
@@ -12,9 +14,9 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="nav__bar container">
-        <a href="#home" className="nav__logo" onClick={() => setOpen(false)}>
+        <Link to="/#home" className="nav__logo" onClick={() => setOpen(false)}>
           {profile.name}
-        </a>
+        </Link>
 
         <button
           className="nav__toggle"
@@ -28,14 +30,14 @@ export default function Navbar() {
 
         <nav id="nav-menu" className={`nav__menu ${open ? "is-open" : ""}`}>
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.id}
-              href={`#${l.id}`}
+              to={`/#${l.id}`}
               className={active === l.id ? "is-active" : ""}
               onClick={() => setOpen(false)}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a className="btn" href={profile.resume} download>
             Resume

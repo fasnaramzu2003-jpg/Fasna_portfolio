@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { education, certifications } from "../data/profile";
 import "./Education.css";
 
@@ -33,6 +34,9 @@ export default function Education() {
               </li>
             ))}
           </ol>
+          <Link className="btn btn--ghost" to="/certifications" style={{ marginTop: 24 }}>
+              All certifications →
+          </Link>
         </div>
       </div>
     </section>
